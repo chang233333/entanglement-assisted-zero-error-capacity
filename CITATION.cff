@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use the result, proof, certificates, or code in academic work, please cite the preprint below."
+title: "Entanglement-Assisted Zero-Error Capacity: A Counterexample to Li–Zuiddam Conjecture 19"
+type: software
+authors:
+  - family-names: SMC
+    email: changSM@buaa.edu.cn
+keywords:
+  - entanglement-assisted zero-error capacity
+  - entanglement-assisted Shannon capacity
+  - Li–Zuiddam Conjecture 19
+  - Lovász theta function
+  - zero-error information theory
+  - quantum information theory
+  - strongly regular graphs
+  - generalized quadrangles
+  - fitting matrices
+  - Haemers bound
+  - semidefinite programming
+  - Lean 4
+  - formal verification
+preferred-citation:
+  type: unpublished
+  title: "A classical channel whose entanglement-assisted zero-error capacity is below the Lovász number"
+  authors:
+    - family-names: SMC
+      email: changSM@buaa.edu.cn
+  year: 2026
+  notes: "Research preprint."

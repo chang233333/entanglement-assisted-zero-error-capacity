@@ -1,0 +1,156 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=1in,top=.94in,bottom=.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.6em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ran}{ran}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\raggedbottom
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{13pt plus 2pt minus 2pt}
+\makeatletter
+\renewcommand{\maketitle}{\begin{center}{\LARGE\@title\par}\end{center}\vspace{.25em}}
+\makeatother
+\title{A classical channel whose entanglement-assisted zero-error capacity is below the Lov\'asz number}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(G\) be the point graph of the elliptic quadric \(Q^-(5,3)\). We prove that every entanglement-assisted zero-error code on \(G^{\boxtimes n}\) has at most \((136/5)^n\) messages, whereas \(\vartheta(G)=28\). This disproves the conjecture that the entanglement-assisted Shannon capacity of every classical graph equals its Lov\'asz number. The upper bound comes from a factorization of a fitting matrix. A positive operator dominating both families of rank-one factors bounds the message count by its trace. The factors and the dominating operator tensorize, while the shared state and the measurements may be chosen anew at each block length.
+\end{abstract}
+
+\section{Introduction}
+For a classical channel with confusability graph \(G\), let \(\Theta_*(G)\) be its entanglement-assisted zero-error capacity in multiplicative units. The Lov\'asz number bounds this capacity from above. Can shared entanglement attain that bound on every graph? Li and Zuiddam formulate this question as Conjecture~19 of \cite{li}. The following graph gives a negative answer.
+
+\begin{theorem}\label{thm:gap}
+Let \(G\) be the collinearity graph on the points of \(Q^-(5,3)\). For every positive integer \(n\),
+\[
+  \alpha_*(G^{\boxtimes n})\le (136/5)^n.
+\]
+Consequently \(\Theta_*(G)\le 136/5<28=\vartheta(G)\).
+\end{theorem}
+The two numbers arise from different uses of the same adjacency matrix. The three eigenspaces of \(G\) determine an optimal solution of the theta semidefinite program. Two of them also support a signed fitting matrix for \(G\). Factoring its positive and negative parts separately produces two vector families with a common operator bound of trace \(136/5\). To apply this bound to a code, we associate an operator of trace one to each message. Distinct messages give operators whose products vanish in both orders. A filtration by their kernels then bounds the sum of their traces.
+
+\section{Related work}
+Shannon's zero-error model passes from a single use of a channel to strong powers of its confusability graph~\cite{shannon}. Lov\'asz introduced a multiplicative semidefinite upper bound for this regularization \cite{lovasz}. Haemers bounded the unassisted capacity by the rank of a fitting matrix~\cite{haemers}. Cubitt, Leung, Matthews and Winter exhibited classical channels for which entanglement increases the one-use message count \cite{clmw}. Beigi proved that the Lov\'asz bound continues to hold with shared entanglement \cite{beigi}.
+
+Two previous separations explain the quantifiers in Theorem~\ref{thm:gap}. Cubitt et al.\ obtained a gap for one use of a classical channel \cite{cubitt}. For the regularized problem, Li and Zuiddam used fractional Haemers bounds for quantum homomorphisms to show that two conjectures cannot both hold. These conjectures assert universal attainment of \(\vartheta\) and universal sufficiency of maximal entanglement with projective measurements \cite[Corollary 27]{li}. More recently, Mghirbi and Douglas constructed a continuum of entanglement-assisted spectral points, all of which dominate \(\vartheta\) \cite[Sec.~8]{renyi}. The certificate below bounds the regularized message count directly in the model with arbitrary finite-dimensional shared states.
+
+\section{A trace bound for a zero-error code}
+Write \(v\sim_c w\) when \(v=w\) or \(vw\in E(G)\). In the matrix formulation of an \(M\)-message code \cite{li} there are positive semidefinite matrices \(D_{iv}\) on a common finite-dimensional space and a density matrix \(\rho\) such that
+\begin{equation}\label{eq:code}
+ \sum_v D_{iv}=\rho,\qquad
+ D_{iv}D_{jw}=0\quad(i\ne j,\ v\sim_c w).
+\end{equation}
+Indeed, \(D_{iv}\) is Bob's unnormalized conditional state for input \(v\) given message \(i\). If \(v,w\) can give the same channel output, zero error requires the corresponding conditional states for distinct messages to have orthogonal supports. Conversely, on the support of \(\rho\), the transposes of \(\rho^{-1/2}D_{iv}\rho^{-1/2}\) form a POVM for each \(i\). Applying these POVMs to the first half of a purification in the eigenbasis of \(\rho\) realizes the assemblage in \eqref{eq:code}.
+
+\begin{lemma}\label{lem:kernels}
+Suppose \(T_1,\dots,T_M\) act on a finite-dimensional Hilbert space and \(T_iT_j=0\) for \(i\ne j\). If \(B\succeq0\) and \(\operatorname{Re} T_i=(T_i+T_i^*)/2\preceq B\) for each \(i\), then
+\[
+             \sum_{i=1}^M\operatorname{Re}\Tr(T_i)\le\Tr B .
+\]
+\end{lemma}
+\begin{proof}
+Let \(K_0\) be the whole space, \(K_i=\bigcap_{j=1}^i\ker T_j\), and \(P_i\) the orthogonal projection onto \(K_i\). The product relations give \(\ran T_i\subset K_{i-1}\), so \(P_{i-1}T_i=T_i\). Also \(T_iP_i=0\). By cyclicity,
+\[
+ \Tr T_i=\Tr((P_{i-1}-P_i)T_i).
+\]
+The projections \(E_i=P_{i-1}-P_i\) are mutually orthogonal. Taking real parts gives \(\operatorname{Re}\Tr T_i=\Tr(E_i\operatorname{Re}T_i)\le\Tr(E_iB)\). Their sum is at most \(\Tr B\) because \(\sum_i E_i=I-P_M\preceq I\).
+\end{proof}
+
+\begin{theorem}\label{thm:trace}
+Let \(x_v,y_v\) be vectors on one finite-dimensional space such that \(y_v^*x_v=1\) and \(y_v^*x_w=0\) whenever \(v\not\sim_c w\). If \(Q\succeq x_vx_v^*,\,y_vy_v^*\) for all \(v\), then
+\[
+        \alpha_*(G^{\boxtimes n})\le(\Tr Q)^n\qquad(n\ge 1).
+\]
+\end{theorem}
+\begin{proof}
+For one use form \(T_i=\sum_v x_vy_v^*\otimes D_{iv}\). Its trace is one by \eqref{eq:code}. In each summand of \(T_iT_j\) for \(i\ne j\), either \(y_v^*x_w=0\) or \(D_{iv}D_{jw}=0\). Further,
+\[
+ \operatorname{Re}(x_vy_v^*)\preceq
+ \tfrac12(x_vx_v^*+y_vy_v^*)\preceq Q,
+\]
+by positivity of \((x_v-y_v)(x_v-y_v)^*\). Tensoring with \(D_{iv}\) and summing gives \(\operatorname{Re}T_i\preceq Q\otimes\rho\). Lemma~\ref{lem:kernels} yields \(M\le\Tr(Q\otimes\rho)=\Tr Q\).
+
+For a word \(\mathbf v\) take \(x_{\mathbf v}=\bigotimes_k x_{v_k}\) and \(y_{\mathbf v}=\bigotimes_k y_{v_k}\). Distinguishable words have a distinguishable coordinate, so their fitting condition follows by multiplication. The tensor order on positive operators gives \(x_{\mathbf v}x_{\mathbf v}^*,y_{\mathbf v}y_{\mathbf v}^*\preceq Q^{\otimes n}\). Applying the one-use argument to the entire strong power gives the stated bound, with \(\rho\) now the reduced state of the block code.
+\end{proof}
+
+\section{The point graph and its two certificates}
+Use the quadratic form \(q(a,b,c,d,e,f)=ab+cd+e^2+f^2\) over \(\F_3\). The vertices are the isotropic one-spaces, with adjacency between distinct vertices defined by orthogonality for the polar form of \(q\). This is the point graph of the generalized quadrangle of order \((s,t)=(3,9)\) \cite{brouwer}.
+
+Here is a direct count. The last two coordinates form an anisotropic plane over \(\F_3\). If \(Z(U)\) counts all zeros in a quadratic space \(U\), adjoining a hyperbolic plane gives \(Z(H\perp U)=2\cdot3^{\dim U}+3Z(U)\), since \(ab=t\) has five solutions for \(t=0\) and two otherwise. Starting at the anisotropic plane gives \(Z_2=1,\ Z_4=21,\ Z_6=225\), hence \((225-1)/2=112\) isotropic one-spaces. For an isotropic point \(x\), splitting off a hyperbolic pair through \(x\) leaves \(x^\perp/x\) of the four-dimensional type just counted. Its ten isotropic points parameterize the ten isotropic lines through \(x\). Each line contributes three neighbors. Two adjacent points span a maximal isotropic plane, so their common neighbors are the two remaining projective points on the line. Two nonadjacent points span a hyperbolic plane, whose orthogonal complement again has ten isotropic points. Thus the adjacency matrix \(A\) and the all-ones matrix \(J\) satisfy
+\[
+       A\mathbf1=30\mathbf1,\qquad A^2=20I-8A+10J .
+\]
+On the orthogonal complement of \(\mathbf1\), the eigenvalues are \(2\) and \(-10\). Write
+\[
+ P_0=J/112,\qquad P_-=(2I-A+28P_0)/12,\qquad P_+=I-P_0-P_-.
+\]
+These project onto the \(30,-10,2\) eigenspaces, respectively. Every diagonal entry of \(P_-\) equals \(3/16\), giving \(\rank P_-=21\).
+
+\subsection{A fitting matrix with a small trace bound}
+The matrix \(H=I-A/2=6P_- -14P_0\) has diagonal one and vanishes on distinguishable pairs. Its rank is \(22\). On a classical block code the corresponding principal submatrix of \(H^{\otimes n}\) is the identity, giving the usual rank bound \(22^n\). For shared entanglement we use both signs of \(H\) in a factorization. For the coordinate vector \(e_v\), set
+\[
+ x_v=(\sqrt6P_-+\sqrt{14}P_0)e_v,\qquad
+ y_v=(\sqrt6P_- -\sqrt{14}P_0)e_v .
+\]
+Then \(y_v^*x_w=H_{vw}\). To choose a common bound, take \(Q=uP_-+v_0P_0\) with \(u,v_0>0\). On its support the squared norm of either vector after applying \(Q^{-1/2}\) is
+\[
+    \frac{6}{u}\frac{3}{16}+\frac{14}{v_0}\frac1{112}
+       =\frac{9}{8u}+\frac1{8v_0}.
+\]
+The choice \(u=6/5,\ v_0=2\) makes this sum one. Hence both outer products are dominated by \(Q\), and Theorem~\ref{thm:trace} applies with \(\Tr Q=21(6/5)+2=136/5\).
+
+\subsection{The theta optimum}
+Use the primal objective \(\langle J,X\rangle\) with \(X\succeq0\), \(\Tr X=1\) and \(X_{ij}=0\) on edges. Primal and dual certificates are given by
+\[
+ X=\frac1{112}\left(I+\frac{J-I-A}{3}\right),\qquad
+ Y=28I+\frac{14}{5}A-J .
+\]
+Their eigenvalues are listed below in the same basis as the fitting matrix.
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+Eigenvalue of \(A\)&Multiplicity&\(H\)&\(112X\)&\(Y\)\\
+\midrule
+\(30\)&1&\(-14\)&28&0\\
+\(-10\)&21&6&4&0\\
+\(2\)&90&0&0&\(168/5\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The matrix \(X\) is feasible and \(\langle J,X\rangle=28\). For every feasible \(X'\), positivity of \(Y\) gives \(0\le\langle Y,X'\rangle=28-\langle J,X'\rangle\). This proves \(\vartheta(G)=28\). Taking the supremum of \(\alpha_*(G^{\boxtimes n})^{1/n}\) now proves Theorem~\ref{thm:gap}.
+
+\section{Conclusion}
+A classical channel realizing the point graph takes a vertex as input and outputs a uniformly chosen incident edge. The regularized zero-error rate of this channel with shared entanglement is at most \(\log_2(136/5)\) bits per use, strictly below \(\log_2 28\). The trace bound applies to any fitting-matrix factorization with a common positive majorant. For this graph its two nonzero spectral components already give the separation.
+\begingroup\small
+\begin{thebibliography}{99}
+
+\bibitem{shannon} C. E. Shannon, \href{https://doi.org/10.1109/TIT.1956.1056798}{The zero error capacity of a noisy channel}, \emph{IRE Trans. Inform. Theory} 2 (1956), 8--19.
+\bibitem{haemers} W. H. Haemers, \href{https://doi.org/10.1109/TIT.1979.1056027}{On some problems of Lov\'asz concerning the Shannon capacity of a graph}, \emph{IEEE Trans. Inform. Theory} 25 (1979), 231--232.
+\bibitem{lovasz} L. Lov\'asz, \href{https://doi.org/10.1109/TIT.1979.1055985}{On the Shannon capacity of a graph}, \emph{IEEE Trans. Inform. Theory} 25 (1979), 1--7.
+\bibitem{clmw} T. S. Cubitt, D. Leung, W. Matthews and A. Winter, \href{https://doi.org/10.1103/PhysRevLett.104.230503}{Improving zero-error classical communication with entanglement}, \emph{Phys. Rev. Lett.} 104 (2010), 230503.
+\bibitem{beigi} S. Beigi, \href{https://doi.org/10.1103/PhysRevA.82.010303}{Entanglement-assisted zero-error capacity is upper-bounded by the Lov\'asz theta function}, \emph{Phys. Rev. A} 82 (2010), 010303.
+\bibitem{cubitt} T. Cubitt, L. Man\v{c}inska, D. E. Roberson, S. Severini, D. Stahlke and A. Winter, \href{https://arxiv.org/abs/1310.7120}{Bounds on entanglement-assisted source-channel coding via the Lov\'asz theta number and its variants}, \emph{IEEE Trans. Inform. Theory} 60 (2014), 7330--7344.
+\bibitem{li} Y. Li and J. Zuiddam, \href{https://arxiv.org/abs/1810.00744}{Quantum asymptotic spectra of graphs and non-commutative graphs, and quantum Shannon capacities}, \emph{IEEE Trans. Inform. Theory} 67 (2021), 416--432.
+\bibitem{renyi} N. Mghirbi and S. Douglas, \href{https://arxiv.org/abs/2610.20775}{The Lov\'asz number is not alone: a continuum of R\'enyi points in the entanglement-assisted spectrum of graphs}, arXiv:2610.20775 (2026).
+\bibitem{brouwer} A. E. Brouwer and H. Van Maldeghem, \href{https://homepages.cwi.nl/~aeb/math/srg/rk3/}{Strongly Regular Graphs}, Cambridge University Press, 2022, \S10.34.
+\end{thebibliography}
+\endgroup
+\end{document}
