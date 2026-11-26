@@ -1,4 +1,5 @@
 # Entanglement-Assisted Zero-Error Capacity: A Counterexample to Li–Zuiddam Conjecture 19
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24562494.svg)](https://doi.org/10.5281/zenodo.24562494)
 
 This preprint presents a 112-vertex counterexample to Li–Zuiddam Conjecture 19, which asks whether the entanglement-assisted Shannon capacity of every classical confusability graph equals its Lovász number.
 
