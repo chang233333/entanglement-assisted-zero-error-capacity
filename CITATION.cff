@@ -2,6 +2,9 @@ cff-version: 1.2.0
 message: "If you use the result, proof, certificates, or code in academic work, please cite the preprint below."
 title: "Entanglement-Assisted Zero-Error Capacity: A Counterexample to Li–Zuiddam Conjecture 19"
 type: software
+version: "1.0.1"
+doi: "10.5281/zenodo.24562494"
+repository-code: "https://github.com/chang233333/entanglement-assisted-zero-error-capacity"
 authors:
   - family-names: SMC
     email: changSM@buaa.edu.cn
